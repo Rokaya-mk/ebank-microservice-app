@@ -21,6 +21,7 @@ public class EbankRestController {
 
     @GetMapping("/accounts/{id}")
     public BankAccount getBankAccountById(@PathVariable String id){
+        System.out.println("ID received: [" + id + "]");
         return ebankService.getBankAccountById(id);
     }
 

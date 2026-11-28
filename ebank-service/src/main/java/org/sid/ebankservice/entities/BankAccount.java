@@ -17,7 +17,7 @@ public class BankAccount {
     private double balance;
     private String type;
 
-    private long customerId;
+    private Long customerId;
     @Transient
     private Customer customer;
 }
