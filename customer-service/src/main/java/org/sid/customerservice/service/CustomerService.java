@@ -2,6 +2,8 @@ package org.sid.customerservice.service;
 
 import org.sid.customerservice.entities.Customer;
 import org.sid.customerservice.repository.CustomerRepository;
+import org.springframework.ai.mcp.annotation.McpTool;
+import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,17 +15,22 @@ public class CustomerService {
     public CustomerService(CustomerRepository customerRepository) {
         this.customerRepository = customerRepository;
     }
-
+    @McpTool(description = "Get All customers")
     public List<Customer> getAllCustomers(){
         return customerRepository.findAll();
     }
 
-    public Customer findCustomerById(Long id){
+    @McpTool(description ="Find a customer by id" )
+    public Customer findCustomerById(@McpToolParam(description = "The customer id") Long id){
         return customerRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Customer Not Found"));
     }
 
-    public Customer saveCustomer(Customer customer){
+    @McpTool(description = "Create a new customer")
+    public Customer saveCustomer(@McpToolParam(description = "The customer to save(name,email)") Customer customer){
+
         return customerRepository.save(customer);
     }
+
+
 }
