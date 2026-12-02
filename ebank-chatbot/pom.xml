@@ -90,7 +90,7 @@
         <dependency>
             <groupId>com.zgamelogic</groupId>
             <artifactId>spring-boot-starter-discord</artifactId>
-            <version>5.0.0</version>
+            <version> 6.4.0</version>
         </dependency>
 
 
